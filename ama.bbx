@@ -1,4 +1,4 @@
-\ProvidesFile{ama.bbx}[2021/07/09 v0.1 biblatex bibliography style]
+\ProvidesFile{ama.bbx}[2025/08/24 v0.2 biblatex bibliography style]
 
 \RequireBibliographyStyle{numeric}
 
@@ -20,7 +20,9 @@
     \usebibmacro{issue+date}%
     \setunit{\addsemicolon\addspace}%
     \printfield{volume}%
-    (\printfield{number})%
+    \iffieldundef{number}
+    {}
+    {\printtext{(\printfield{number})}}%
     \setunit{\addcolon\space}%
     \usebibmacro{issue}%
     \newunit%
@@ -37,12 +39,3 @@
 % Bib list with num-dot format
 \DeclareFieldFormat{labelnumberwidth}{#1\adddot}
 \DeclareFieldFormat{shorthandwidth}{\mkbibparens{#1}}
-
-% Make author names Title Case
-\def\FirstLetterUppercase#1{\expandafter\FirstLetterUppercase@i#1 \@nil}
-\def\FirstLetterUppercase@i#1#2 #3\@nil{%
-  \MakeUppercase{#1}\MakeLowercase{#2}
-  \ifx\relax#3\relax\def\next@i{}\else\def\next@i{\expandafter\FirstLetterUppercase@i#3\@nil}\fi%
-  \next@i}
-
-\InitializeBibliographyStyle{\renewcommand*{\mkbibnamefamily}[1]{\FirstLetterUppercase{#1}}}

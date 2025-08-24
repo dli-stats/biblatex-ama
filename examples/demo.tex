@@ -1,0 +1,31 @@
+\documentclass[a4paper,12pt]{article}
+
+% Load biblatex with your style
+\usepackage[style=ama]{biblatex}
+
+% Add bibliography database
+\addbibresource{sample.bib}
+% Also use the standard xampl.bib (often distributed with TeX Live / MikTeX)
+\addbibresource{xampl.bib}
+
+\begin{document}
+
+\section*{Demonstration of the AMA biblatex style}
+
+Here is a citation to a book \cite{whole-collection}.  
+An article example \cite{article-minimal}.  
+A tech report \cite{techreport-minimal}.  
+An inproceedings entry \cite{inproceedings-full}.
+You can also force parenthetical citations \parencite{techreport-minimal} but this is not standard AMA.
+
+\subsection*{Citation with first author name}
+\textcite{Lamport:Book:1989} is an other example of a book.
+\textcite{Smigoc:FRONTNEURO:2023} is an example with a first author having a non Latin first letter.
+\textcite{Byoun:CNN:2016} is an example with a long author list. 
+
+\subsection*{Multiple citations}
+Sometimes you want to cite more than one work at once \cite{Byoun:CNN:2016,article-minimal,techreport-minimal,whole-collection,Muirhead:NeurosurgRev:2021}.
+
+\printbibliography
+
+\end{document}
